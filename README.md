@@ -1,5 +1,5 @@
 # Region8
-## Spatially-Aware Quantum Encoding for Flood Patch Classification (ECCV 2026)
+## Spatially-Aware Quantum Encoding for Flood Patch Classification 
 
 Official implementation for the paper:
 
