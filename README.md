@@ -29,7 +29,7 @@ Instead of flattening patches before quantum encoding, Region8 preserves coarse 
 # Introduction
 
 Flood detection using satellite imagery is important for disaster response and environmental monitoring.  
-Multi-modal remote sensing data from **Sentinel-1 SAR** and **Sentinel-2 optical imagery** provides complementary information for detecting flooded regions.
+Multi-modal remote sensing data from **Sentinel-1 SAR** and **Sentinel-2 optical imagery** provide complementary information for detecting flooded regions.
 
 Most quantum learning pipelines flatten image patches and apply PCA before quantum encoding, which removes spatial information.
 
