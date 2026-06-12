@@ -35,7 +35,7 @@ Most quantum learning pipelines flatten image patches and apply PCA before quant
 
 **Region8** introduces a spatially-aware encoding that preserves locality while remaining compatible with **8-qubit quantum models**.
 
-![PCA8 and Region8](./Figures/FIGURE1.PNG)
+![PCA8 and Region8](./Figures/FIGURE1.png)
 
 Pipeline overview:
 
