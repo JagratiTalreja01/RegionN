@@ -151,7 +151,7 @@ data
 # Feature Extraction
 
 Generate feature representations.
-![Local Entanglement and spatial alignment](./Figures/FIGURE4.png)
+![Local Entanglement and spatial alignment](./Figures/Figure3.png)
 
 ### PCA8 baseline
 
