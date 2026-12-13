@@ -1,0 +1,170 @@
+{
+  "id": "EXP-014B",
+  "seed": 7,
+  "folds": {
+    "2": "Ghana",
+    "3": "India",
+    "4": "Cambodia",
+    "5": "Nigeria",
+    "6": "Pakistan",
+    "7": "Paraguay",
+    "8": "Somalia",
+    "9": "Spain",
+    "11": "USA"
+  },
+  "archives": [
+    "exp-009f.udq3Z3",
+    "exp-012b.KjAdip",
+    "exp-013a.Us5QKi",
+    "exp-013b.NpPVEh"
+  ],
+  "rows": [
+    4000,
+    2000,
+    2000
+  ],
+  "scenes": "GroupKFold(5), deterministic, scene_id; training only",
+  "features": {
+    "H1": [
+      "X"
+    ],
+    "H7": [
+      "X",
+      "Z",
+      "P"
+    ],
+    "H8": [
+      "X",
+      "Z",
+      "J"
+    ],
+    "H10": [
+      "X",
+      "A",
+      "S"
+    ],
+    "H11": [
+      "X",
+      "K"
+    ]
+  },
+  "classifier": {
+    "C": 1,
+    "penalty": "l2",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "fit_intercept": true,
+    "class_weight": null
+  },
+  "scale": "StandardScaler unchanged across roles, sklearn constant feature handling; raw H sensitivity",
+  "ridge": {
+    "alpha": 1,
+    "solver": "svd",
+    "fit_intercept": true
+  },
+  "reconstruction": "D3 only, exact EXP-014A implementation, five scene-group folds, three targets separately",
+  "ordering": "X then listed blocks; E0 geographic archive edge order; K first ten indices from combinations(range(9),2)",
+  "primary": [
+    [
+      "H8",
+      "H7"
+    ],
+    [
+      "H8",
+      "H10"
+    ],
+    [
+      "H8",
+      "H11"
+    ],
+    [
+      "H8",
+      "C6"
+    ]
+  ],
+  "secondary": [
+    [
+      "H7",
+      "H1"
+    ],
+    [
+      "H8",
+      "H1"
+    ],
+    [
+      "H10",
+      "H1"
+    ],
+    [
+      "H11",
+      "H1"
+    ],
+    [
+      "H8",
+      "E0-M4"
+    ],
+    [
+      "H8",
+      "A-M2"
+    ],
+    [
+      "H8",
+      "A-M4"
+    ],
+    [
+      "H8",
+      "T2"
+    ]
+  ],
+  "screen": {
+    "delta_auc": 0.005,
+    "event_wins": 6,
+    "positive_without": [
+      "India",
+      "pilot events"
+    ],
+    "worst_auc": -0.02,
+    "delta_log_loss": 0.02,
+    "delta_brier": 0.01
+  },
+  "statistics": {
+    "pairing": "seed means then equal-event mean",
+    "bootstrap_draws": 20000,
+    "seed": 14007,
+    "unit": "event",
+    "interval": "percentile 95%",
+    "formal_tests": false
+  },
+  "threshold": "highest exact tie among distinct calibration probabilities maximizing F1; fixed 0.5 also evaluated",
+  "metrics": "ROC-AUC, trapezoidal PR-AUC, average precision, F1, accuracy, balanced accuracy, precision, recall, specificity, clipped log loss (1e-6), Brier, confusion matrix, predicted positive fraction",
+  "geometry": "centered SVD, entropy effective rank, sample covariance, Pearson, whitened SVD canonical correlations, linear projection residuals",
+  "timing": "single worker and numerical thread, equal Ghana 256 rows, 3 warmups and 12 timed tests",
+  "seeds": [
+    7,
+    0,
+    42,
+    21,
+    123
+  ],
+  "pilot": [
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ]
+  ],
+  "archive_sources": [
+    "EXP-009F",
+    "EXP-012B",
+    "EXP-013B",
+    "EXP-014A"
+  ],
+  "dedup": "H1 retains one fit per event and scaling mode"
+}

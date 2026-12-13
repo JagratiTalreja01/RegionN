@@ -1,0 +1,22 @@
+{
+  "experiment": "EXP-010A",
+  "folds": [2,3,4],
+  "seed": 7,
+  "models": {"J1": [0], "J2": [1,2,3,4,5,6,7,8], "J3": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]},
+  "references": {"J1": "Q2", "J2": "Q3", "J3": "Q4", "controls": ["C6","C4"]},
+  "circuit": {"qubits":8,"layers":3,"topology":"aligned 4x2","encoding":"single Ry then Rz","input_scale":0.25,"angles":72,"gates":118,"cnot":30,"depth":21,"basis_settings":1},
+  "steps": 1000,
+  "batch": 256,
+  "quantum_schedule": "EXP-008: 0.15/(t+1)^0.602 through 120; (0.15/122^0.602)*(122/(t+1))^0.3 thereafter; c_t=0.07/(t+1)^0.101; t starts at 1",
+  "adam": {"lr":0.01,"beta1":0.9,"beta2":0.999,"eps":1e-8},
+  "readout_initialization": "mean-Z weight 2, each Z weight 0.25, ZZ zero, bias zero",
+  "objective": "mean logaddexp(0, logit) - y*logit + ||w||^2/(2*C*4000), C=1; bias unpenalized",
+  "gradient": "Two SPSA-perturbed states per minibatch sample; average analytical readout gradients at the two perturbed points. Both gradients computed before either parameter is updated.",
+  "gradient_check": {"subset":64,"selection_seed":810,"steps":[1,120,500,1000],"minimum_cosine":0.9,"maximum_median_relative_error":0.25,"maximum_relative_error":0.65},
+  "checkpoints": [0,120,250,500,750,1000],
+  "monitoring": "Training batches only; no extra optimizer-time circuit calls",
+  "threshold": "Maximize calibration-event F1 across distinct probabilities, highest cutoff at exact ties. Seal all thresholds before held-out inference.",
+  "refit": "Train-only fresh EXP-009A logistic head on each final frozen joint circuit; independently freeze calibration F1 cutoffs.",
+  "primary": "Equal-weight event macro ROC-AUC; one seed; retrospective",
+  "compute": "At most six workers, one thread per worker for OpenBLAS, OpenMP, MKL and NumExpr."
+}

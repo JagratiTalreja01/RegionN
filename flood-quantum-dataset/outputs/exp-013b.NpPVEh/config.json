@@ -1,0 +1,124 @@
+{
+  "experiment": "EXP-013B",
+  "folds": {
+    "2": "Ghana",
+    "3": "India",
+    "4": "Cambodia",
+    "5": "Nigeria",
+    "6": "Pakistan",
+    "7": "Paraguay",
+    "8": "Somalia",
+    "9": "Spain",
+    "11": "USA"
+  },
+  "seed": 7,
+  "inputs": "immutable EXP-009F/012B P2 arrays 4000/2000/2000; existing event roles",
+  "basis": "archived float32 encoding angle s=0.25; region-major phi1,phi2,phi3; products edge-major then row-major 3x3",
+  "initialization": "archived step-0 E1 coefficients only; atan2(hypot(a,b),c), atan2(b,a), beta=0 at exact pole",
+  "A": {
+    "updates": 1000,
+    "minibatch": 256,
+    "lr": 0.01,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "objective": "same mathematical mean-Z sigmoid and BCE in float64 for differentiability",
+    "weight_decay": 0
+  },
+  "monitor": "fixed training-only 256 rows seed 633, steps 0,120,250,500,750,1000; recovery every 25",
+  "readouts": "M1 fixed sigmoid; M2 mean-Z LR; M3 Z LR; M4 Z+products LR; parameters 16/18/25/35; use EXP-012B LR settings",
+  "T1": "raw 24 basis values, archived L2 C=1 lbfgs LR, 2000 cap, intercept, unweighted",
+  "T2": "raw 114 basis and spatial product values, same LR",
+  "threshold": "distinct calibration probabilities F1 max, highest exact tie; global seal before held-out inference",
+  "metrics": "equal-event macro ROC-AUC, trapezoidal PR-AUC, AP, F1, balanced/ordinary accuracy, precision/recall/specificity, log loss at 1e-6, Brier, confusion, positive fraction; selected and 0.5 thresholds",
+  "primary": [
+    [
+      "A-M4",
+      "E1-M4"
+    ],
+    [
+      "A-M1",
+      "E1-M1"
+    ],
+    [
+      "A-M3",
+      "E1-M3"
+    ],
+    [
+      "T1",
+      "E1-M3"
+    ],
+    [
+      "T2",
+      "E1-M4"
+    ],
+    [
+      "A-M4",
+      "C6"
+    ]
+  ],
+  "secondary": [
+    [
+      "A-M2",
+      "E1-M2"
+    ],
+    [
+      "A-M2",
+      "A-M1"
+    ],
+    [
+      "A-M3",
+      "A-M2"
+    ],
+    [
+      "A-M4",
+      "A-M3"
+    ],
+    [
+      "A-M4",
+      "T2"
+    ],
+    [
+      "A-M3",
+      "T1"
+    ],
+    [
+      "T2",
+      "T1"
+    ],
+    [
+      "A-M4",
+      "R4-M4"
+    ]
+  ],
+  "screening": "gain >=-0.005 macro, min event gain >=-0.02, log loss increase <=0.02, Brier increase <=0.01 and verified; match reduced heads to same E1 head, T1/T3 to E1-M3 (single-region basis), T2 to E1-M4",
+  "timing": "one thread, one worker, 256 identical training samples, 3 warmups and 12 measured trials",
+  "seeds": [
+    7,
+    0,
+    42,
+    21,
+    123
+  ],
+  "pilot": [
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      4,
+      7
+    ]
+  ],
+  "bootstrap": {
+    "seed": 13007,
+    "draws": 20000,
+    "unit": "event",
+    "interval": "percentile 95%",
+    "formal_tests": false
+  }
+}

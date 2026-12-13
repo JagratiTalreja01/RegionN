@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{Conditional anchor with circuit tolerance, physical error, raw magic error and per-circuit failure budget all $10^{-3}$ and one factory lane. Distances and data-block qubits use the planning counts.}
+\label{tab:ft-resources}
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\hline
+$N$ & Compiled $T$ & Planning $T$ & Distance & Data qubits & Distill. rounds \\
+\hline
+8 & 4503--4505 & 4400 & 19 & 5768 & 1 \\
+16 & 9498--9546 & 9328 & 23 & 16912 & 2 \\
+32 & -- & 19712 & 23 & 33824 & 2 \\
+64 & -- & 41536 & 25 & 79936 & 2 \\
+128 & -- & 87296 & 27 & 186496 & 2 \\
+256 & -- & 183040 & 27 & 372992 & 2 \\
+\hline
+\end{tabular}
+\end{table*}

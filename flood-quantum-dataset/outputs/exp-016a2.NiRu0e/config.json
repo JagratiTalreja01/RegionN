@@ -1,0 +1,18 @@
+{
+  "base": "../exp-016a.SiNDzt/config.json",
+  "exact_extraction_modes": ["direct", "native", "reconstruct", "dense"],
+  "principal_orders": ["row-major", "reverse-cuthill-mckee"],
+  "principal_repetitions": 3,
+  "warmups": 1,
+  "batches": [1, 4, 8, 16, 32, 64, 128, 256],
+  "R16_MPS_batch_limit": 16,
+  "approximation_training_rows_per_fit": 2,
+  "approximation_order": "reverse-cuthill-mckee",
+  "cutoffs": [0, 1e-10, 1e-8, 1e-6, 1e-4],
+  "high_fidelity_max": 1e-6,
+  "practical_probability_mean_max": 1e-4,
+  "practical_probability_max": 1e-3,
+  "production_time_seconds": 7200,
+  "replay_margin": 1.3,
+  "ram_headroom_fraction": 0.25
+}

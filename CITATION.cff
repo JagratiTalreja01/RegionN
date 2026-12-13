@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the RegionN repository and acknowledge the associated manuscript, which is pending resubmission."
+title: "RegionN"
+type: software
+authors:
+  - given-names: Jagrati
+    family-names: Talreja
+  - given-names: Tewodros Syum
+    family-names: Gebre
+  - given-names: Leila
+    family-names: Hashemi-Beni
+repository-code: "https://github.com/JagratiTalreja01/RegionN"
+abstract: "Spatially aware Region-N flood patch classification and reproducibility code accompanying Spatially-Aware Quantum Encoding for Flood Patch Classification in Multi-Modal Remote Sensing."

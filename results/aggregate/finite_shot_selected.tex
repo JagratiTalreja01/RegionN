@@ -1,0 +1,19 @@
+\begin{table*}[!b]
+\caption{Ideal finite-shot replay on three matched K64 events. Metric deltas are on retrospective evaluation, relative to exact probabilities with frozen heads and thresholds. Disagreement is the percentage of changed decisions. Calibration and evaluation screens are shown separately.}
+\label{tab:finite-shot-selected}
+\centering
+\begin{tabular}{rlrrrrll}
+\toprule
+$N$ & Head & Shots & $\Delta$ROC-AUC & $\Delta$F1 & Disagree (\%) & Calibration & Evaluation \\
+\midrule
+8 & M4 & 4,096 & -0.0030 & -0.0082 & 1.99 & Pass & Pass \\
+8 & M4 & 8,192 & -0.0012 & -0.0043 & 1.43 & Pass & Pass \\
+8 & std-H8 & 4,096 & -0.0268 & -0.1290 & 9.96 & Fail & Fail \\
+8 & std-H8 & 8,192 & -0.0149 & -0.0772 & 5.84 & Fail & Fail \\
+16 & M4 & 4,096 & -0.0029 & -0.0099 & 1.79 & Fail & Pass \\
+16 & M4 & 8,192 & -0.0009 & -0.0031 & 1.22 & Fail & Pass \\
+16 & std-H8 & 4,096 & -0.1165 & -0.2870 & 25.87 & Fail & Fail \\
+16 & std-H8 & 8,192 & -0.0756 & -0.2459 & 20.88 & Fail & Fail \\
+\bottomrule
+\end{tabular}
+\end{table*}

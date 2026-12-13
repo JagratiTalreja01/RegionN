@@ -1,0 +1,76 @@
+{
+  "experiment": "EXP-016A",
+  "reference": "EXP-015C frozen K64 checkpoints, heads, thresholds and role manifests",
+  "exact": {
+    "method": "matrix_product_state",
+    "device": "CPU",
+    "precision": "double",
+    "matrix_product_state_truncation_threshold": 0.0,
+    "matrix_product_state_max_bond_dimension": null,
+    "chop_threshold": 0.0,
+    "enable_truncation": false,
+    "fusion_enable": false,
+    "max_parallel_threads": 1,
+    "max_parallel_experiments": 1,
+    "mps_omp_threads": 1,
+    "mps_log_data": true,
+    "seed_simulator": 7,
+    "mps_lapack": true,
+    "zero_threshold": 0.0
+  },
+  "orders": [
+    "row-major",
+    "column-major",
+    "serpentine",
+    "reverse-cuthill-mckee"
+  ],
+  "benchmark": {
+    "batches": [
+      1,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "warmups": 1,
+    "repeats": 3,
+    "parallel_workers": 2,
+    "dense_microbatch": 64,
+    "row_seed": 1601
+  },
+  "replay": {
+    "roles": [
+      "calibration",
+      "evaluation"
+    ],
+    "order": "row-major",
+    "chunk": 16,
+    "workers": 2
+  },
+  "thresholds": {
+    "observable": 1e-08,
+    "probability": 1e-08,
+    "metric": 1e-06
+  },
+  "approximation": {
+    "caps": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      null
+    ],
+    "samples_per_checkpoint": 4,
+    "order": "row-major"
+  },
+  "safety": {
+    "system_ram_headroom": 0.25,
+    "production_seconds": 7200,
+    "forecast_multiplier": 1.3
+  },
+  "extraction": "Exact CPU contraction of the canonical MPS to its little-endian dense amplitude array for the R8/R16 reference benchmark only. Z/ZZ use the archived signs. Larger widths require direct tensor contraction."
+}

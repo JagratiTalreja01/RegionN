@@ -1,0 +1,19 @@
+{
+ "experiment":"EXP-015A",
+ "development":"EXP-009D archived development manifest and raster inventory only",
+ "counts":{"candidates":70179,"label":56198,"Region8":56178},
+ "label":{"nodata":-1,"negative_code":0,"positive_code":1,"minimum_valid":0.9,"positive":0.10,"negative":0.01},
+ "grids":[[4,2],[4,4],[8,4],[8,8],[16,8],[16,16]],
+ "sensor":"EXP-009D native label grid and exact align_sensor; VV/VH and B3/B8 paired finite mask, coverage >=0.50 separately",
+ "features":"EXP-009D equations, epsilon 1e-6; mean valid NDWI + 0.25 mean valid logabs SAR; no imputation",
+ "ordering":"patch_id sorted, cells row-major, edges horizontal row-major then vertical row-major",
+ "eligibility":"all cells both sensors >=50% and finite",
+ "cohorts":"cumulative intersections through each N; preserve exact original ordered role if all IDs retained; otherwise resample entire role by original seed-0 largest-remainder event/class strata",
+ "folds":"exact EXP-009D ninefold mapping and 4000/2000/2000 caps, without replacement, seed sequence [0,outer,role index]",
+ "scaling":"EXP-009D training-only float64 mean and ddof=0 SD, SD<1e-8 replaced with 1, float32 output",
+ "diagnostics":"training only, Ghana-outer training events for population comparisons, same IDs for common cohorts; variance, validity, contrast, correlations, covariance, spectrum, entropy effective rank, Tukey tails",
+ "screen":{"minimum_global":0.90,"minimum_event":0.80,"both_classes_each_event":true,"require_original_mapping_and_quota":true},
+ "tolerance":{"replay_abs":1e-6,"proxy_rollup_abs":1e-10},
+ "threads":"one numerical thread per worker; four production workers; fixed one-worker timing with 3 warmups and 12 measurements",
+ "seed":0
+}

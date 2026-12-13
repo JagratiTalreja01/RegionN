@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\caption{Principal Region8 event-macro metrics. F1 uses the calibrated cutoff. SD columns refer to ROC-AUC. Worst event shows the minimum event-mean ROC-AUC.}
+\label{tab:principal-prediction}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\hline
+Model & ROC-AUC & PR-AUC & F1 & Log-loss & Brier & Event SD & Seed-macro SD & Worst event \\
+\hline
+C6 & 0.95004 & 0.85148 & 0.73375 & 0.26371 & 0.08057 & 0.04560 & 0.000721 & 0.85605 \\
+C4 & 0.94280 & 0.83048 & 0.74022 & 0.28286 & 0.08715 & 0.06050 & 0.000000 & 0.80689 \\
+A-M2 & 0.93053 & 0.82245 & 0.67501 & 0.32285 & 0.09988 & 0.05801 & 0.000013 & 0.82750 \\
+T2 & 0.93369 & 0.83585 & 0.71933 & 0.33228 & 0.10211 & 0.05579 & 0.000000 & 0.83131 \\
+E0-M4 & 0.91598 & 0.81216 & 0.68944 & 0.33496 & 0.10313 & 0.06459 & 0.005017 & 0.82699 \\
+std-H7 & 0.92374 & 0.82051 & 0.70428 & 0.34534 & 0.10417 & 0.06487 & 0.007254 & 0.82517 \\
+std-H8 & 0.93385 & 0.83842 & 0.72108 & 0.32772 & 0.09776 & 0.05719 & 0.005947 & 0.83535 \\
+\hline
+\end{tabular}
+\end{table*}

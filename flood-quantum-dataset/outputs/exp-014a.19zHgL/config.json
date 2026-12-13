@@ -1,0 +1,22 @@
+{
+ "id":"EXP-014A","seed":7,"folds":{"2":"Ghana","3":"India","4":"Cambodia"},
+ "archives":["exp-009f.udq3Z3","exp-012b.KjAdip","exp-013a.Us5QKi","exp-013b.NpPVEh"],
+ "rows":[4000,2000,2000],"scenes":"GroupKFold(5), deterministic, scene_id; training only",
+ "features":{"H1":["X"],"H2":["X","B"],"H3":["X","S"],"H4":["X","P"],"H5":["X","J"],"H6":["X","C"],"H7":["X","Z","P"],"H8":["X","Z","J"],"H9":["X","Z","C"],"H10":["X","A","S"],"H11":["X","K"]},
+ "Q":[["hatJ"],["rJ"],["hatC"],["rC"],["hatJ","rJ"],["hatC","rC"]],
+ "classifier":{"C":1,"penalty":"l2","solver":"lbfgs","max_iter":2000,"fit_intercept":true,"class_weight":null},
+ "scale":"StandardScaler unchanged across roles, sklearn constant feature handling; raw H sensitivity",
+ "ridge":{"alpha":1,"solver":"svd","fit_intercept":true},
+ "nonlinear":{"hidden_layer_sizes":[9],"activation":"tanh","solver":"adam","alpha":0.0001,"learning_rate_init":0.001,"batch_size":256,"max_iter":1000,"early_stopping":false,"random_state":7},
+ "reconstruction":"Separate regressors for Z, J, C. D1 raw X, D2 24 trigonometric, D3 114 expanded, N raw X (exact outer-standardized input). Ridge preprocessing fitted within each fold.",
+ "ordering":"X then listed blocks; E0 geographic archive edge order; K first ten indices from combinations(range(9),2)",
+ "primary":[["H5","H4"],["H6","H3"],["H8","H7"],["H8","H10"],["H5","H11"],["H8","C6"]],
+ "secondary":[["H2","H1"],["H3","H2"],["H4","H3"],["H5","H2"],["H6","H2"],["H9","H8"],["H10","H2"]],
+ "matched_R":["Q1:H5","Q2:H1","Q3:H6","Q4:H1","Q5:Q1","Q6:Q3"],
+ "screen":{"delta_auc":0.005,"event_wins":2,"worst_auc":-0.02,"delta_log_loss":0.02,"delta_brier":0.01},
+ "statistics":"descriptive paired event deltas and equal-event means; no hypothesis tests",
+ "threshold":"highest exact tie among distinct calibration probabilities maximizing F1; fixed 0.5 also evaluated",
+ "metrics":"ROC-AUC, trapezoidal PR-AUC, average precision, F1, accuracy, balanced accuracy, precision, recall, specificity, clipped log loss (1e-6), Brier, confusion matrix, predicted positive fraction",
+ "geometry":"centered SVD, entropy effective rank, sample covariance, Pearson, whitened SVD canonical correlations, linear projection residuals",
+ "timing":"single worker and numerical thread, equal Ghana 256 rows, 3 warmups and 12 timed tests"
+}

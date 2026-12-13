@@ -1,0 +1,22 @@
+{
+  "status": "frozen_for_pilot",
+  "dataset_version": "dataset-v1",
+  "candidate_scope": "Exactly the 70179 archived development rows in EXP-009C, conditioned on legacy patch selection.",
+  "annotation": {"minimum_valid_fraction": 0.90, "positive_water_fraction_gte": 0.10, "negative_water_fraction_lte": 0.01},
+  "primary_policy": "P2",
+  "minimum_region_pair_coverage": 0.50,
+  "coverage_rule": "For each of eight regions, require at least 64 of 128 pixels for each paired sensor proxy independently. Reasons are recorded per patch. Never fill empty regions.",
+  "coverage_rationale": "Require at least half the spatial support for each proxy and region. The pilot fixed the majority-support rule without score-based optimization. All nine events remain represented with both classes and only 20 additional rows are excluded.",
+  "sensor_validity": "Rasterio per-band GDAL mask AND finite source value. On mismatched grids, bilinear sensor warp with explicit NaN source and destination NoData. Preserve the exact native signed label grid and do not warp labels. A zero is valid only when the sensor mask declares it valid.",
+  "band_order": ["VV", "VH", "B2", "B3", "B4", "B8"],
+  "region_order": "4 rows by 2 columns, row-major",
+  "proxy_formula": "Mean of NDWI proxy on valid B3/B8 pairs plus 0.25 times mean SAR log-magnitude-difference proxy on valid VV/VH pairs, each on raw sensor values with unchanged epsilon 1e-6.",
+  "fit_order": ["align raw sensor bands and keep validity masks", "apply label and sensor eligibility", "compute raw Region8 features using paired masks", "assign immutable event roles and sample without replacement", "fit population mean and std of each feature on selected training rows", "apply same stats to every role; share X.npy across all models"],
+  "diagnostic_policy": "P1 replays original array-based bilinear alignment, SAR NaN quality gate and zero-filling with the same corrected labels. Apply the same fold-local standardization recipe to P1 if used in a future separately frozen sensitivity analysis.",
+  "pre_feature_normalization": "none",
+  "threshold_event": "next event in ascending verified event IDs, wrapping at the end",
+  "pilot_evaluation_events": [2, 3, 4],
+  "sample_seed": 0,
+  "sample_caps": {"train": 4000, "calibration": 2000, "evaluation": 2000},
+  "sampling": "Event-by-class largest-remainder quotas from each role's natural prevalence, deterministic seeded sampling without replacement over sorted patch IDs. Keep all rows for under-budget roles. Freeze ordering and use the same manifests for all models."
+}

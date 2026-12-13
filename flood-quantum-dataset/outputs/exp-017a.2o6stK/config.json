@@ -1,0 +1,22 @@
+{
+  "experiment":"EXP-017A",
+  "shots":[128,256,512,1024,2048,4096,8192],
+  "measurement_seeds":[7,0,42,21,123],
+  "measurement_rng":"PCG64 via SeedSequence([17017, measurement_seed, fold, width, role_code, archived_row_offset]); nested prefixes; independent by patch, width, fold, role and seed",
+  "reference":"EXP-015C frozen K64 E0, archive predictions, cutoffs and heads",
+  "folds":{"2":"Ghana","3":"India","4":"Cambodia"},
+  "roles":["calibration","evaluation"],
+  "role_codes":{"train":0,"calibration":1,"evaluation":2},
+  "widths":[8,16],
+  "batch":32,
+  "workers":2,
+  "heads":["M1","M2","M3","M4","M5","M6","std-H7","raw-H7","std-H8","raw-H8"],
+  "primary":["M4","std-H8"],
+  "limits":{"roc_auc":0.005,"pr_auc":0.010,"f1":0.020,"log_loss":0.020,"brier":0.010,"worst_event_auc":0.010,"disagreement":0.02},
+  "probability_boundary":1e-8,
+  "exact_observable_tolerance":1e-8,
+  "cumulative_budget_seconds":7200,
+  "ram_reserve":0.25,
+  "forecast_margin":1.40,
+  "audit_reserve_s":300
+}

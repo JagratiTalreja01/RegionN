@@ -1,0 +1,20 @@
+{
+ "experiment":"EXP-011B","events":{"2":"Ghana","3":"India","4":"Cambodia","5":"Nigeria","6":"Pakistan","7":"Paraguay","8":"Somalia","9":"Spain","11":"USA"},
+ "seeds":[7,0,42,21,123],"pilot_reuse":[[2,7],[3,7],[4,7]],
+ "frozen_inputs":"EXP-009F canonical P2 role arrays, 4000/2000/2000, next sorted event calibration, no resampling",
+ "architectures":{"R0":{"positions":[1],"scale":0.25,"gates":118,"depth":21},"R4":{"positions":[1,2,3],"scale_expression":"0.25/3","gates":150,"depth":25},"common":"8 qubits, 72 rotations, 30 aligned CX, 3 layers, Ry(s*x) then Rz(s*x/2), one measurement setting"},
+ "fit":"Archived sequential fixed mean-Z unweighted BCE, seed-specific R0 paired draws, 1000 SPSA updates at 256, EXP-008 schedule, final checkpoint",
+ "monitoring":"256 fixed fitting rows using EXP-011A sample seed 633 at 0,120,250,500,750,1000; extra checkpoints every 25",
+ "readouts":"M1 fixed mean-Z; M2 LR mean-Z; M3 LR individual Z; M4 LR Z+ZZ; exact EXP-009A settings, fit on training only; 91 fitted M4 scalars",
+ "calibration":"Distinct probability thresholds, F1 max, highest exact tie. Seal all 168 new thresholds before new evaluation. Verify 12 inherited cutoffs.",
+ "primary":"R4-M4 minus R0-M4 equal-event macro ROC-AUC, mean within event over five seeds",
+ "secondary":["trapezoidal PR-AUC","AP","F1 frozen and 0.5","balanced accuracy","precision","recall","specificity","log-loss","Brier","confusion counts","positive fraction","worst event/individual ROC-AUC"],
+ "comparisons":["R4-M3 − R0-M3","R4-M4 − R4-M3","R0-M4 − R0-M3","R4-M1 − R0-M1","R4-M2 − R0-M2","R4-M4 − each C1 through C6","(R4-M4 − R4-M3) − (R0-M4 − R0-M3)"],
+ "sensitivity":["all 45 pairs","30 pairs on six non-pilot events","42 new pairs with unequal seed counts averaged within each event","12 non-seed-7 pairs on pilot events","leave one event out"],
+ "statistics":"Descriptive event pairing, 20000 equal-size event bootstrap draws using NumPy seed 1107, percentile 95% intervals, exploratory; no hypothesis tests or p-values",
+ "advancement":{"delta_macro_roc_min":0.01,"improved_events_min":6,"nonpilot_delta_strictly_positive":true,"india_excluded_delta_strictly_positive":true,"delta_log_loss_max":0.02,"delta_brier_max":0.01,"unresolved_verification_failures_allowed":0},
+ "observable_diagnostics":"Stored full-training observables and heads for every pair; matched 256 fitting rows at initial angles and R0 final angles at seed 7 in each fold. Connected ZZ−Z_i Z_j, covariance/correlation, SVD entropy effective rank, class-conditional moments.",
+ "accounting":"Count once per circuit fit, 42 new x 512000, 3 reused x 512000, monitoring/extraction/verification/timing separate; deterministic classical fits not repeated",
+ "timing":"One CPU worker, one thread, Ghana training-only 256 fixed rows, common archived R0 seed-7 final angles, 3 warmups and 12 repetitions per arm per operation, alternating order; fresh engine per replicate, whole evolution, extract with observables, and complete SPSA update separately.",
+ "execution":"Up to eight one-thread workers, prior Qiskit, restart and serial-parallel parity verification."
+}

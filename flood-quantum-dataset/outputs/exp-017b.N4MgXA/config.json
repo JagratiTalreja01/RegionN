@@ -1,0 +1,17 @@
+{
+  "experiment":"EXP-017B",
+  "levels":{"low":[0.0001,0.001,0.005],"moderate":[0.0005,0.005,0.01],"high":[0.001,0.01,0.02]},
+  "shots":[1024,4096,8192],
+  "seeds":[7,0,42,21,123],
+  "conditions":{"N0":"archived ideal","N1":"readout","N2":"one-qubit depolarizing","N3":"two-qubit depolarizing","N4":"combined"},
+  "gate_attachments":{"one":["rx","ry","rz"],"two":["cx"]},
+  "primary_heads":["M4","R5"],
+  "diagnostic_heads":["std-H8","raw-H8","R4 Region16 8192"],
+  "stochastic_convergence":{"counts":[32,64,128,256],"chunk":8,"max_standard_error":0.03,"standard_error_multiplier":4.5,"absolute_slack":0.005,"timeout_s":95},
+  "region8_gate_plan":"Exact density probabilities and independent conditional samples; full cohort only if guarded estimate fits, otherwise prespecified 256 proportional-label stratified rows per fold/role.",
+  "subset_seed_namespace":17161,
+  "noise_rng_namespace":17162,
+  "thresholds":"All archived, no recalibration.",
+  "batch":16,"workers":2,"budget_s":7200,"ram_reserve":0.25,"forecast_multiplier":1.60,"report_reserve_s":360,
+  "limits":{"roc_auc":0.005,"pr_auc":0.010,"f1":0.020,"log_loss":0.020,"brier":0.010,"worst_event_auc":0.010,"disagreement":0.02}
+}

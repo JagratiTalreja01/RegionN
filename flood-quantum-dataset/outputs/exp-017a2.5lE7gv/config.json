@@ -1,0 +1,14 @@
+{
+  "experiment":"EXP-017A2",
+  "source":"EXP-017A cached shot observables and predictions, EXP-015C frozen K64 checkpoints, readouts and thresholds",
+  "heads":["M3","M4","raw-H7","std-H7","raw-H8","std-H8"],
+  "counterfactual_heads":["M4","std-H8"],
+  "counterfactuals":{"A":"exact Z and exact ZZ","B":"sampled Z and exact ZZ","C":"exact Z and sampled ZZ","D":"sampled Z and sampled ZZ"},
+  "training_covariance_subset_size":24,
+  "training_subset_seed":17021,
+  "numeric_probability_boundary":1e-8,
+  "absolute_logit_margin_bin_edges":[0,1e-8,0.1,0.25,0.5,1,2,5],
+  "budget_s":3600,
+  "ram_headroom":0.25,
+  "workers":2
+}

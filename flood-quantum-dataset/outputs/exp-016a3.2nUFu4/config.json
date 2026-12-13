@@ -1,0 +1,23 @@
+{
+  "experiment": "EXP-016A3",
+  "budget_seconds": 21600,
+  "workers": 2,
+  "batch_size": 8,
+  "margin": 1.3,
+  "audit_reserve_seconds": 300,
+  "ram_reserve_fraction": 0.25,
+  "roles": ["calibration", "evaluation"],
+  "ordering": "reverse-cuthill-mckee",
+  "extraction": "EXP-016A2 direct NumPy tensor contraction with Aer snapshot",
+  "lapack": true,
+  "cap": null,
+  "cutoffs": {"exact": 0.0, "adaptive": 1e-8},
+  "observable_tolerance": 1e-8,
+  "probability_tolerance": 1e-8,
+  "metric_tolerance": 1e-6,
+  "approximate_probability_mean": 1e-4,
+  "approximate_probability_max": 1e-3,
+  "practical_macro_limits": {"roc_auc": 0.001, "pr_auc": 0.001, "f1": 0.005, "log_loss": 0.001, "brier": 0.001},
+  "practical_worst_auc_loss": 0.005,
+  "practical_decision_disagreement_rate": 0.005
+}

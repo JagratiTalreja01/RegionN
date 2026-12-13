@@ -1,0 +1,22 @@
+{
+ "experiment":"EXP-015C",
+ "benchmark":"EXP-015A K64, same-cohort classical references EXP-015B2",
+ "events":{"2":"Ghana","3":"India","4":"Cambodia"},
+ "region_grids":{"8":[4,2],"16":[4,4]},
+ "seed":7,
+ "rows":{"train":4000,"calibration":2000,"evaluation":2000},
+ "architecture":"E0 aligned, single RY then RZ encoding, three RX RY RZ layers, ordered horizontal then vertical CX, lower index control",
+ "angles":"float32 archived input-angle casting and trainable angles; complex128 state and float64 observables",
+ "scale":0.25,
+ "optimizer":{"type":"archived SPSA","updates":1000,"batch":256,"initial":"RandomState(7) uniform [-.05,.05), float32","schedule":"EXP-009F, step 1 through 1000; a=.15/(t+1)^.602 for t<=120; continuous slower decay thereafter; c=.07/(t+1)^.101","objective":"unweighted archive float32 sigmoid(2*mean Z), sklearn binary log loss; two objective calls","stream":"archived 8Q random stream of minibatch row positions; independent per-N perturbation generator advanced according to its own archive-shaped draws; Region8 retains the exact interleaved stream","checkpoint":"latest final at 1000, persisted every 25 steps and at 120"},
+ "execution":{"kernel":"Generalized EXP-006 NumPy einsum/pure-state batched gate kernel, edge permutation","microbatch":64,"threads":1,"candidate_workers":[1,3],"runtime_limit_seconds":28800,"minimum_ram_headroom_fraction":0.25,"estimate_safety_multiplier":1.25,"preflight_warmups":1,"preflight_trials":3,"production_timing_trials":12,"production_timing_warmups":3},
+ "tolerance":{"state":3e-12,"observable":3e-12,"probability":3e-7,"objective":2e-7,"normalization":3e-12},
+ "readouts":["M1","M2","M3","M4","M5","M6"],
+ "hybrid":{"H1":["X"],"H7":["X","Z","P"],"H8":["X","Z","J"],"H10":["X","A","S"],"H11":["X","K"],"H11-A":["X","A","K"]},
+ "readout_policy":"Archived unweighted L2 logistic, C=1, lbfgs, max_iter 2000, intercept, raw M heads; train-only StandardScaler H primary, raw H sensitivity",
+ "threshold":"Calibration F1 maximization over distinct probabilities; highest exact tie; freeze all before held-out inference",
+ "diagnostic":"First 32 of the archived training-only monitor sample selected with seed 633; entropy from pure-state reduced density, base 2 normalized by log2 reduced-space dimension, row/column half cuts",
+ "principal":[[16,"M4",8,"M4"],[16,"std-H8",8,"std-H8"],[16,"M4",16,"M5"],[16,"std-H8",16,"std-H7"],[16,"std-H8",16,"std-H10"]],
+ "screen":{"auc":0.005,"wins":2,"worst":-0.02,"pr":-0.01,"f1":-0.02,"log_loss":0.02,"brier":0.01},
+ "statistics":"Equal event weight; paired descriptive three-event effects only"
+}

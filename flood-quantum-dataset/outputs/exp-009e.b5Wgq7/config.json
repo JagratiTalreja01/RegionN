@@ -1,0 +1,39 @@
+{
+  "seed": 7,
+  "folds": {"2": [3, "Ghana"], "3": [4, "India"], "4": [5, "Cambodia"]},
+  "role_sizes": {"train": 4000, "calibration": 2000, "evaluation": 2000},
+  "input": "Frozen EXP-009D dataset-v1 P2 and canonical float32 arrays. No feature changes or resampling.",
+  "classical": {
+    "lr": {"C": 1, "solver": "lbfgs", "max_iter": 2000, "fit_intercept": true, "l1_ratio": 0, "random_state": 7},
+    "svm": {"C": 5, "gamma": "scale", "kernel": "rbf", "probability": true, "random_state": 0},
+    "mlp": {"hidden_layer_sizes": [9], "activation": "tanh", "solver": "adam", "alpha": 0.0001, "learning_rate_init": 0.001, "batch_size": 256, "max_iter": 1000, "early_stopping": false, "random_state": 7, "tol": 0, "n_iter_no_change": 1000, "shuffle": true},
+    "C1": "LR unweighted",
+    "C2": "LR balanced",
+    "C3": "RBF-SVM unweighted",
+    "C4": "RBF-SVM balanced",
+    "C5": "Unweighted LR on 8 original inputs and 10 aligned neighboring products. Fit an 18-feature StandardScaler on training only.",
+    "C6": "91-parameter MLP, full 1000 epochs, no tolerance shortening"
+  },
+  "quantum": {
+    "simulator": "EXP-006 NumPy-batched CPU exact statevector",
+    "qubits": 8, "layers": 3, "angles": 72, "batch": 256, "initialization": "Legacy seed-7 uniform [-0.05, 0.05], fresh per circuit and fold",
+    "encoding": "Ry(x) then Rz(0.5x) each qubit, once", "sigmoid_scale": 2, "sigmoid_bias": 0,
+    "objective": "unweighted binary cross-entropy",
+    "legacy": {"scale": 1, "topology": "legacy 2x4", "updates": 120, "a_t": "0.15/(t+1)^0.602"},
+    "improved": {"scale": 0.25, "topology": "aligned 4x2", "updates": 1000, "a_t": "0.15/(t+1)^0.602 through 120, then 0.15/122^0.602*(122/(t+1))^0.3"},
+    "c_t": "0.07/(t+1)^0.101; t starts at 1",
+    "checkpoint": "fixed final update; save every 25 updates and at 120/final",
+    "observable_edges": [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[2,4],[3,5],[4,6],[5,7]],
+    "Q0": "legacy fixed mean-Z",
+    "Q1": "improved fixed mean-Z",
+    "Q2": "improved unweighted LR on mean-Z",
+    "Q3": "improved unweighted LR on eight Z",
+    "Q4": "improved unweighted LR on eight Z and ten ZZ",
+    "Q5": "untrained exact improved initialization and same LR as Q4",
+    "head_inputs": "raw observables; same LR L2 settings as C1, except random_state=0 as EXP-009A"
+  },
+  "threshold": "Maximize calibration F1 over distinct scores with positive if p>=cutoff; highest cutoff on exact ties. Freeze all folds before opening evaluation arrays for inference. Also report 0.5 and SVM native decisions.",
+  "endpoint": "Unweighted macro across three held-out events ROC-AUC. SVM ranking uses margins; others use probabilities. PR-AUC is trapezoidal, average precision separately. Log-loss clips p at 1e-6. Pooled rankings are descriptive.",
+  "parallelism": "One serial worker, one thread for BLAS/OpenMP/MKL/NumExpr",
+  "publication": "Descriptive retrospective pilot, fixed configurations, no performance-based selection"
+}
