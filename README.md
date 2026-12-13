@@ -58,8 +58,6 @@ Angle encoding
 ---
 
 
-**Conditional figure for review:** Corrected architecture and PCA8 comparison (Manuscript Fig. 1).
-
 ### From Region8 to Region-N
 
 Region-N pools the same 32×32 Sentinel-1 SAR and Sentinel-2 optical patch over finer grids. Each row-major cell maps to one logical qubit. The aligned encoder applies sequential RY/RZ angle encoding, then three layers with local RX/RY/RZ rotations and CNOT connections between neighboring cells. Computational-basis samples estimate individual Z and joint ZZ. Hybrid heads append these observables or products of local Z expectations to the regional inputs.
@@ -200,9 +198,13 @@ python -m region_n classical fold.npz --model mlp --seed 0
 
 ### Variational Quantum Classifier
 
-- [Optimization trajectories](./Figures/conditional/optimization_trajectory.pdf) (Manuscript Fig. 12).
+![Optimization trajectories](./Figures/conditional/optimization_trajectory.png)
 
-- [Input-angle sensitivity](./Figures/conditional/encoding_scale.pdf) (Manuscript Fig. 11).
+*Exploratory validation ROC-AUC for the shared 120-update SPSA prefix and two extensions to 1,000 updates. Lines are five-seed means and shading shows one standard deviation.* [PDF](./Figures/conditional/optimization_trajectory.pdf)
+
+![Input-angle sensitivity](./Figures/conditional/encoding_scale.png)
+
+*Exploratory validation across five angle scales after 1,000 SPSA updates. Points show individual seeds, and diamonds and whiskers show the mean and sample standard deviation. This cohort predates the corrected benchmark.* [PDF](./Figures/conditional/encoding_scale.pdf)
 
 The [legacy simulator](./flood-quantum-dataset/src/models/vqc_region8_sim.py) preserves the original simulator topology. The controlled study compares aligned, permuted, and separable circuits. Exploratory validation tested five angle scales, SPSA over 120 versus 1,000 updates, and slower learning-rate decay. The normalized three-upload M4 gain missed its advancement threshold.
 
@@ -251,15 +253,21 @@ Original SEN1FLOODS11 example results:
 
 **Exploratory qualitative examples**
 
+The original patch exhibits remain in the manuscript archive pending redistribution clearance for the underlying imagery.
+
 **Exploratory probability distribution of flooded and non-flooded regions**
 
 ![Reported flood and non-flood probability distributions](./Figures/probability_distribution.png)
 
 ### Corrected event-disjoint SEN1FLOODS11
 
-- [Spatial observable and topology comparisons](./Figures/conditional/04_ablation.pdf) (Manuscript Fig. 10).
+![Spatial observable and topology comparisons](./Figures/conditional/04_ablation.png)
 
-- [Event-wise ranking](./Figures/conditional/03_prediction.pdf) (Manuscript Fig. 9).
+*Paired ROC-AUC contrasts for circuit topology and measurement-head changes, including the standardized hybrid comparison of joint ZZ with products of local Z expectations. Dots show event means and diamonds show equal-event averages.* [PDF](./Figures/conditional/04_ablation.pdf)
+
+![Event-wise ranking](./Figures/conditional/03_prediction.png)
+
+*Region8 ROC-AUC on nine retrospective, event-disjoint SEN1FLOODS11 evaluation events. Small points show event means across seed slots and outlined points show equal-event averages.* [PDF](./Figures/conditional/03_prediction.pdf)
 
 The corrected population comprises **56,178 eligible patches across nine flood events** before fold sampling. The [principal benchmark](./results/aggregate/principal_predictive_results.tex) reports event-macro metrics and F1 at the calibration-selected cutoff.
 
@@ -275,9 +283,13 @@ The corrected population comprises **56,178 eligible patches across nine flood e
 
 H8 replaced H7's products of local expectations with joint ZZ while retaining the regional inputs and individual Z block. The matched ROC-AUC gain was **0.01011** and varied by event. The strongest classical MLP achieved the highest principal ROC-AUC. Quantum computational advantage has not been demonstrated.
 
-### Hardware feasibility
+**Region-N scalability**
 
-- [Logical scaling and the width comparison](./Figures/conditional/05_scaling.pdf) (Manuscript Fig. 13).
+![Logical scaling and the width comparison](./Figures/conditional/05_scaling.png)
+
+*Dense complex128 state payload by register width, alongside paired Region16 versus Region8 ROC-AUC differences for three events at seed 7. Positive differences favor Region16.* [PDF](./Figures/conditional/05_scaling.pdf)
+
+### Hardware feasibility
 
 Ideal finite-shot replay found no common tested primary calibration budget. Synthetic noise tested sensitivity to specified channels. Offline IBM Quantum transpilation completed 252 supported cases. For the selected Region8 Kingston circuit, 30 logical CNOTs mapped to 81 native CZ gates at two-qubit depth 35.
 
